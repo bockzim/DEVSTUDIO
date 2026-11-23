@@ -17,7 +17,7 @@ if(matchMedia("(hover:hover)").matches)addEventListener("pointermove",e=>{g.styl
 if(!CFG.promo)document.querySelectorAll(".promo-only").forEach(e=>e.remove());
 else $("#slots").textContent=(3+Math.floor(Math.random()*3))+" vagas abertas para este mês";
 const _p0=CFG.types[0].tiers[0].p;
-$("#heroOffer").textContent="Landing page a partir de "+brl(_p0)+(CFG.promo?" até "+CFG.promoFim:"");
+$("#heroOffer").textContent="Landing page por apenas "+brl(_p0)+(CFG.promo?" até "+CFG.promoFim:"");
 const cf=$("#condFim");if(cf)cf.textContent=CFG.promoFim+" (Black November)";
 document.querySelectorAll('[data-wa="proj"]').forEach(a=>a.href=wa("Olá! Vi o site da DevStudio e quero um site para o meu negócio."));
 
