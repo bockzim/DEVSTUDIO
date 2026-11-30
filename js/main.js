@@ -19,8 +19,6 @@ if(matchMedia("(hover:hover)").matches)addEventListener("pointermove",e=>{g.styl
 // promoção (CFG.promo=false remove faixa, vagas, selos e preços cortados)
 if(!CFG.promo)document.querySelectorAll(".promo-only").forEach(e=>e.remove());
 else $("#slots").textContent=(3+Math.floor(Math.random()*3))+" vagas abertas para este mês";
-const _p0=CFG.types[0].tiers[0].p;
-$("#heroOffer").textContent="Landing page por apenas "+brl(_p0)+(CFG.promo?" até "+CFG.promoFim:"");
 const cf=$("#condFim");if(cf)cf.textContent=CFG.promoFim+" (Black November)";
 document.querySelectorAll('[data-wa="proj"]').forEach(a=>a.href=wa("Olá! Vi o site da DevStudio e quero um site para o meu negócio."));
 
@@ -133,7 +131,7 @@ drawTiers();drawRush();calc();
  if(Date.now()>end){bf.remove();return}
  const lp=CFG.types[0].tiers[0];
  const left=()=>{const d=end-Date.now(),D=Math.floor(d/864e5),H=Math.floor(d%864e5/36e5),M=Math.floor(d%36e5/6e4);return `Termina em ${D}d ${String(H).padStart(2,"0")}h ${String(M).padStart(2,"0")}min`};
- const items=()=>["BLACK NOVEMBER","65% OFF em todos os sites",`Landing page de ${brl(was(lp.p))} por ${brl(lp.p)}`,"Extras também com 65% OFF","Entrega a partir de 3 dias no expresso","Poucas vagas neste mês",left()];
+ const items=()=>["BLACK NOVEMBER","65% OFF em todos os sites","Extras também com 65% OFF","Entrega a partir de 3 dias no expresso","Poucas vagas neste mês",left()];
  const draw=()=>{const h=items().map((t,i)=>`<span class="${i===0?"bf-hot":""}">${t}</span>`).join('<i>✦</i>');$("#bfTrack").innerHTML=`<span class="bf-grp">${h}<i>✦</i></span><span class="bf-grp" aria-hidden="true">${h}<i>✦</i></span>`};
  draw();setInterval(draw,60000);
 })();
