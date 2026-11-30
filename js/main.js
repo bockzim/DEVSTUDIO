@@ -1,6 +1,9 @@
 const $=s=>document.querySelector(s),brl=n=>n.toLocaleString("pt-BR",{style:"currency",currency:"BRL",maximumFractionDigits:0});
 const wa=t=>`https://wa.me/${CFG.whatsapp}?text=${encodeURIComponent(t+(TRK.ref?`\n\n(ref: ${TRK.ref})`:""))}`;
 $("#yr").textContent=new Date().getFullYear();
+// a promoção desliga sozinha depois do fim (faixa, vagas, preço cortado e selos)
+const PROMO_FIM=new Date("2026-11-30T23:59:59-03:00");
+if(Date.now()>PROMO_FIM)CFG.promo=false;
 $("#wpp").href=wa("Olá! Vim pelo seu site e quero conversar sobre um projeto.");
 $("#lnWa").href=wa("Olá! Vim pelo seu site.");$("#heroWa").href=wa("Olá! Vi o anúncio e quero um site para o meu negócio.");$("#orcWa").href=$("#heroWa").href;$("#lnIg").href=CFG.instagram;
 
@@ -126,7 +129,7 @@ drawTiers();drawRush();calc();
 
 // faixa Black November
 (()=>{
- const bf=$("#bf");if(!bf)return;const end=new Date(new Date().getFullYear(),10,30,23,59,59);
+ const bf=$("#bf");if(!bf)return;const end=PROMO_FIM;
  if(Date.now()>end){bf.remove();return}
  const lp=CFG.types[0].tiers[0];
  const left=()=>{const d=end-Date.now(),D=Math.floor(d/864e5),H=Math.floor(d%864e5/36e5),M=Math.floor(d%36e5/6e4);return `Termina em ${D}d ${String(H).padStart(2,"0")}h ${String(M).padStart(2,"0")}min`};
